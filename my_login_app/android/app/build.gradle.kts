@@ -19,7 +19,7 @@ android {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
-    defaultConfig {
+    defaultConfig { 
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.example.my_login_app"
         // You can update the following values to match your application needs.
@@ -28,6 +28,10 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+
     }
 
     buildTypes {
@@ -36,6 +40,13 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+
+    dependencies {
+        // Your existing dependencies are here...
+        testImplementation("junit:junit:4.13.2")
+        androidTestImplementation("androidx.test:runner:1.2.0")
+        androidTestImplementation("androidx.test.espresso:espresso-core:3.2.0")
     }
 }
 

@@ -4,21 +4,21 @@ class AutoRouteLogger extends NavigatorObserver {
   @override
   void didPush(Route route, Route? previousRoute) {
     debugPrint(
-      "FLUTTER_ROUTE: PUSH → ${_extractName(route)} | From → ${_extractName(previousRoute)}"
+      "FLUTTER_ROUTE:${_extractName(route)} "
     );
   }
 
   @override
   void didReplace({Route? newRoute, Route? oldRoute}) {
     debugPrint(
-      "FLUTTER_ROUTE: REPLACE → ${_extractName(oldRoute)} WITH → ${_extractName(newRoute)}"
+      "FLUTTER_ROUTE:${_extractName(newRoute)}"
     );
   }
 
   @override
   void didPop(Route route, Route? previousRoute) {
     debugPrint(
-      "FLUTTER_ROUTE: POP → ${_extractName(route)} | Back To → ${_extractName(previousRoute)}"
+      "FLUTTER_ROUTE:${_extractName(route)} | Back To → ${_extractName(previousRoute)}"
     );
   }
 
